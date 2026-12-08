@@ -25,7 +25,7 @@ function calcu() {
 
   
 
-  var ch1tt = document.getElementById('ch1tt').value = Number((ch1ntd)*0.25+(ch1ctrl*0.5)+(ch1ntp*0.25));
+  var ch1tt = document.getElementById('ch1tt').value = Number((ch1ntd)*0.15+(ch1ctrl*0.7)+(ch1ntp*0.15));
 
 
 
