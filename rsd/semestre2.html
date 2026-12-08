@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semestre 2 (S2) — Master 1 — Calculateur Moyenne Master RSD</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-soft: #eff6ff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    /* Header & Navigation Menu */
+    .top-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1.5rem 1rem 0 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .program-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .program-title p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 0.15rem;
+    }
+
+    .year-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Semester Navigation Menu */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 0.5rem;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 700;
+      border-color: var(--bg);
+    }
+
+    .nav-title {
+      font-size: 0.98rem;
+    }
+
+    .nav-sub {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      margin: 1.5rem auto 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Top Action & Info Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Summary KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      color: var(--primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Table Card */
+    .table-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      margin-bottom: 1.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+    }
+
+    thead th.text-center {
+      text-align: center;
+    }
+
+    .ue-header-row td {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #bfdbfe;
+      border-bottom: 1px solid #bfdbfe;
+    }
+
+    .ue-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ue-meta {
+      font-size: 0.82rem;
+      color: #1e40af;
+    }
+
+    .module-row td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .module-row:hover {
+      background-color: #fafcff;
+    }
+
+    .module-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .elective-select {
+      margin-top: 0.4rem;
+      width: 100%;
+      max-width: 340px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.82rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .ue-subtotal-row td {
+      background: #f8fafc;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.86rem;
+      color: #334155;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-slate { background: #f1f5f9; color: #475569; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Grade Inputs */
+    .grade-input {
+      width: 92px;
+      padding: 0.45rem 0.5rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .grade-input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .grade-input.invalid {
+      border-color: var(--danger);
+      background-color: #fff5f5;
+    }
+
+    .na-dash {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .mod-avg-box {
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      display: inline-block;
+      min-width: 64px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .mod-avg-box.pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mod-avg-box.fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .mod-cred-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.18rem;
+    }
+
+    .ue-status {
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .ue-status.pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .ue-status.fail {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Global 4-Semester Recap Card */
+    .global-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+
+    .global-card h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .global-card p.hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .global-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .g-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.8rem;
+      text-align: center;
+    }
+
+    .g-item.highlight {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+
+    .g-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .g-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    @media (max-width: 680px) {
+      .menu {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-link {
+        border-radius: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    @media print {
+      .toolbar-actions, .btn { display: none !important; }
+      body { background: #ffffff; }
+      .top-header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="program-meta">
+        <div class="program-title">
+          <h1>Master Académique : Réseaux et Systèmes Distribués (RSD)</h1>
+          <p>Domaine : Mathématiques et Informatique • Filière : Informatique</p>
+        </div>
+        <div class="year-pill">Année Universitaire 2025 / 2026</div>
+      </div>
+
+      <nav class="menu" aria-label="Menu des 4 semestres">
+        <a href="semestre1.html" class="nav-link " id="nav-s1"><span class="nav-title">Semestre 1</span><span class="nav-sub">M1 • <strong id="nav-avg-s1">--</strong></span></a>
+        <a href="semestre2.html" class="nav-link active" id="nav-s2"><span class="nav-title">Semestre 2</span><span class="nav-sub">M1 • <strong id="nav-avg-s2">--</strong></span></a>
+        <a href="semestre3.html" class="nav-link " id="nav-s3"><span class="nav-title">Semestre 3</span><span class="nav-sub">M2 • <strong id="nav-avg-s3">--</strong></span></a>
+        <a href="semestre4.html" class="nav-link " id="nav-s4"><span class="nav-title">Semestre 4</span><span class="nav-sub">M2 • <strong id="nav-avg-s4">--</strong></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div>
+        <h2>Semestre 2 (S2) — Master 1</h2>
+        <span style="font-size: 0.83rem; color: var(--text-muted);">Saisissez vos notes sur 20 — le calcul s'effectue automatiquement.</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btnSample">Remplir exemple</button>
+        <button type="button" class="btn btn-danger" id="btnReset">Réinitialiser</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Résultats du semestre">
+      <div class="kpi-card">
+        <div class="kpi-label">Moyenne du Semestre 2</div>
+        <div class="kpi-value" id="semAvgDisplay">-- / 20</div>
+        <div class="kpi-sub" id="semWeightedSum">Total pondéré : 0.00 / 360</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Crédits Acquis</div>
+        <div class="kpi-value" id="semCreditsDisplay">0 / 30</div>
+        <div class="kpi-sub">Total Coefficients : 18</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Décision LMD</div>
+        <div class="kpi-value" id="semStatusDisplay" style="font-size: 1.45rem;">En attente</div>
+        <div class="kpi-sub" id="semMentionDisplay">Mention : --</div>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;">Matière / Unité d'Enseignement</th>
+            <th class="text-center" style="width: 8%;">Coeff</th>
+            <th class="text-center" style="width: 8%;">Crédits</th>
+            <th class="text-center" style="width: 15%;">Évaluation</th>
+            <th class="text-center" style="width: 11%;">Note CC</th>
+            <th class="text-center" style="width: 11%;">Note Examen</th>
+            <th class="text-center" style="width: 13%;">Moyenne</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr class="ue-header-row" data-ue="UEF21">
+            <td colspan="7">
+              <div class="ue-header-flex">
+                <span><strong>UEF21</strong> — Unité d'Enseignement Fondamentale 2.1</span>
+                <span class="ue-meta">Coeff UE : <strong>6</strong> | Crédits UE : <strong>10</strong></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEF21" data-mod="s2_m1"
+              data-coeff="3" data-credits="5"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="13.0"
+              data-sample-ex="12.5">
+            <td><div class="module-name">Réseaux Avancés 2</div></td>
+            <td class="text-center font-bold">3</td>
+            <td class="text-center">5</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m1"
+                           data-mod="s2_m1" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Réseaux Avancés 2">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m1"
+                       data-mod="s2_m1" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Réseaux Avancés 2">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m1">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m1">0 / 5 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEF21" data-mod="s2_m2"
+              data-coeff="3" data-credits="5"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="14.0"
+              data-sample-ex="13.0">
+            <td><div class="module-name">Réseaux sans Fil</div></td>
+            <td class="text-center font-bold">3</td>
+            <td class="text-center">5</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m2"
+                           data-mod="s2_m2" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Réseaux sans Fil">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m2"
+                       data-mod="s2_m2" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Réseaux sans Fil">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m2">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m2">0 / 5 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="ue-subtotal-row" id="sub_UEF21" data-ue="UEF21" data-coeff="6" data-credits="10">
+            <td colspan="4" class="text-right">Bilan <strong>UEF21</strong> (Compensation interne à l'UE) :</td>
+            <td colspan="2" class="text-center">Moyenne UE : <strong id="ue_avg_UEF21">--</strong> / 20</td>
+            <td class="text-center"><span class="ue-status" id="ue_status_UEF21">0 / 10 cr.</span></td>
+          </tr>
+
+          <tr class="ue-header-row" data-ue="UEF22">
+            <td colspan="7">
+              <div class="ue-header-flex">
+                <span><strong>UEF22</strong> — Unité d'Enseignement Fondamentale 2.2</span>
+                <span class="ue-meta">Coeff UE : <strong>6</strong> | Crédits UE : <strong>8</strong></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEF22" data-mod="s2_m3"
+              data-coeff="3" data-credits="4"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="12.0"
+              data-sample-ex="11.5">
+            <td><div class="module-name">Systèmes Distribués 2</div></td>
+            <td class="text-center font-bold">3</td>
+            <td class="text-center">4</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m3"
+                           data-mod="s2_m3" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Systèmes Distribués 2">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m3"
+                       data-mod="s2_m3" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Systèmes Distribués 2">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m3">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m3">0 / 4 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEF22" data-mod="s2_m4"
+              data-coeff="3" data-credits="4"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="13.5"
+              data-sample-ex="12.0">
+            <td><div class="module-name">Modèles de Spécification des Systèmes Distribués</div></td>
+            <td class="text-center font-bold">3</td>
+            <td class="text-center">4</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m4"
+                           data-mod="s2_m4" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Modèles de Spécification des Systèmes Distribués">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m4"
+                       data-mod="s2_m4" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Modèles de Spécification des Systèmes Distribués">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m4">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m4">0 / 4 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="ue-subtotal-row" id="sub_UEF22" data-ue="UEF22" data-coeff="6" data-credits="8">
+            <td colspan="4" class="text-right">Bilan <strong>UEF22</strong> (Compensation interne à l'UE) :</td>
+            <td colspan="2" class="text-center">Moyenne UE : <strong id="ue_avg_UEF22">--</strong> / 20</td>
+            <td class="text-center"><span class="ue-status" id="ue_status_UEF22">0 / 8 cr.</span></td>
+          </tr>
+
+          <tr class="ue-header-row" data-ue="UEM2">
+            <td colspan="7">
+              <div class="ue-header-flex">
+                <span><strong>UEM2</strong> — Unité d'Enseignement Méthodologique 2</span>
+                <span class="ue-meta">Coeff UE : <strong>4</strong> | Crédits UE : <strong>9</strong></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEM2" data-mod="s2_m5"
+              data-coeff="2" data-credits="4"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="13.0"
+              data-sample-ex="12.5">
+            <td><div class="module-name">Qualité des Services dans les Réseaux</div></td>
+            <td class="text-center font-bold">2</td>
+            <td class="text-center">4</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m5"
+                           data-mod="s2_m5" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Qualité des Services dans les Réseaux">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m5"
+                       data-mod="s2_m5" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Qualité des Services dans les Réseaux">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m5">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m5">0 / 4 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UEM2" data-mod="s2_m6"
+              data-coeff="2" data-credits="5"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="15.0"
+              data-sample-ex="14.0">
+            <td><div class="module-name">Machine Learning</div></td>
+            <td class="text-center font-bold">2</td>
+            <td class="text-center">5</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m6"
+                           data-mod="s2_m6" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Machine Learning">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m6"
+                       data-mod="s2_m6" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Machine Learning">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m6">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m6">0 / 5 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="ue-subtotal-row" id="sub_UEM2" data-ue="UEM2" data-coeff="4" data-credits="9">
+            <td colspan="4" class="text-right">Bilan <strong>UEM2</strong> (Compensation interne à l'UE) :</td>
+            <td colspan="2" class="text-center">Moyenne UE : <strong id="ue_avg_UEM2">--</strong> / 20</td>
+            <td class="text-center"><span class="ue-status" id="ue_status_UEM2">0 / 9 cr.</span></td>
+          </tr>
+
+          <tr class="ue-header-row" data-ue="UET2">
+            <td colspan="7">
+              <div class="ue-header-flex">
+                <span><strong>UET2</strong> — Unité d'Enseignement Transversale 2</span>
+                <span class="ue-meta">Coeff UE : <strong>1</strong> | Crédits UE : <strong>2</strong></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UET2" data-mod="s2_m7"
+              data-coeff="1" data-credits="2"
+              data-wcc="0.4" data-wex="0.6"
+              data-sample-cc="14.5"
+              data-sample-ex="13.5">
+            <td><div class="module-name">Gestion de Projets Informatiques</div></td>
+            <td class="text-center font-bold">1</td>
+            <td class="text-center">2</td>
+            <td class="text-center"><span class="badge badge-slate">40% CC / 60% Exam</span></td>
+            
+                  <td class="text-center">
+                    <input type="number" class="grade-input cc-input" id="cc_s2_m7"
+                           data-mod="s2_m7" min="0" max="20" step="0.25" placeholder="CC /20"
+                           aria-label="Note CC Gestion de Projets Informatiques">
+                  </td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m7"
+                       data-mod="s2_m7" min="0" max="20" step="0.25" placeholder="Examen /20"
+                       aria-label="Note Examen Gestion de Projets Informatiques">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m7">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m7">0 / 2 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="ue-subtotal-row" id="sub_UET2" data-ue="UET2" data-coeff="1" data-credits="2">
+            <td colspan="4" class="text-right">Bilan <strong>UET2</strong> (Compensation interne à l'UE) :</td>
+            <td colspan="2" class="text-center">Moyenne UE : <strong id="ue_avg_UET2">--</strong> / 20</td>
+            <td class="text-center"><span class="ue-status" id="ue_status_UET2">0 / 2 cr.</span></td>
+          </tr>
+
+          <tr class="ue-header-row" data-ue="UED2">
+            <td colspan="7">
+              <div class="ue-header-flex">
+                <span><strong>UED2</strong> — Unité d'Enseignement Découverte 2</span>
+                <span class="ue-meta">Coeff UE : <strong>1</strong> | Crédits UE : <strong>1</strong></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="module-row" data-ue="UED2" data-mod="s2_m8"
+              data-coeff="1" data-credits="1"
+              data-wcc="0.0" data-wex="1.0"
+              data-sample-cc=""
+              data-sample-ex="14.5">
+            <td>
+                  <div class="module-name">Un module au choix (UED2)</div>
+                  <select class="elective-select" id="elective_s2_m8" aria-label="Choix du module UED">
+                    <option value="Un module au choix (UED) — Sélectionner...">Un module au choix (UED) — Sélectionner...</option>
+<option value="Informatique verte">Informatique verte</option>
+<option value="Gouvernance et transformation digitale">Gouvernance et transformation digitale</option>
+<option value="Philosophie des sciences et de la technologie">Philosophie des sciences et de la technologie</option>
+<option value="Droit du numérique et protection des données (RGPD)">Droit du numérique et protection des données (RGPD)</option>
+<option value="Psychologie cognitive">Psychologie cognitive</option>
+<option value="Technologies émergentes (Blockchain, IoT, ...)">Technologies émergentes (Blockchain, IoT, ...)</option>
+<option value="Découverte des spécialités de master">Découverte des spécialités de master</option>
+                  </select></td>
+            <td class="text-center font-bold">1</td>
+            <td class="text-center">1</td>
+            <td class="text-center"><span class="badge badge-blue">100% Examen</span></td>
+            <td class="text-center"><span class="na-dash" title="Pas de contrôle continu">—</span></td>
+            
+              <td class="text-center">
+                <input type="number" class="grade-input ex-input" id="ex_s2_m8"
+                       data-mod="s2_m8" min="0" max="20" step="0.25" placeholder="Note Examen"
+                       aria-label="Note Examen Un module au choix (UED2)">
+              </td>
+            <td class="text-center">
+              <div class="mod-avg-box" id="avg_s2_m8">--</div>
+              <div class="mod-cred-sub" id="cred_s2_m8">0 / 1 cr.</div>
+            </td>
+          </tr>
+
+          <tr class="ue-subtotal-row" id="sub_UED2" data-ue="UED2" data-coeff="1" data-credits="1">
+            <td colspan="4" class="text-right">Bilan <strong>UED2</strong> (Compensation interne à l'UE) :</td>
+            <td colspan="2" class="text-center">Moyenne UE : <strong id="ue_avg_UED2">--</strong> / 20</td>
+            <td class="text-center"><span class="ue-status" id="ue_status_UED2">0 / 1 cr.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="global-card" aria-label="Récapitulatif annuel et global">
+      <h3>Récapitulatif Global du Cursus Master RSD (Synchronisé entre les 4 fichiers)</h3>
+      <p class="hint">Les moyennes saisies dans chaque page (Semestre 1, 2, 3 et 4) sont enregistrées automatiquement dans votre navigateur pour calculer vos moyennes annuelles M1, M2 et la moyenne générale du Master.</p>
+      <div class="global-grid">
+        <div class="g-item">
+          <div class="g-label">Semestre 1 (M1)</div>
+          <div class="g-val" id="g_s1">--</div>
+        </div>
+        <div class="g-item">
+          <div class="g-label">Semestre 2 (M1)</div>
+          <div class="g-val" id="g_s2">--</div>
+        </div>
+        <div class="g-item highlight">
+          <div class="g-label">Moyenne Année M1</div>
+          <div class="g-val" id="g_m1">--</div>
+        </div>
+        <div class="g-item">
+          <div class="g-label">Semestre 3 (M2)</div>
+          <div class="g-val" id="g_s3">--</div>
+        </div>
+        <div class="g-item">
+          <div class="g-label">Semestre 4 (M2)</div>
+          <div class="g-val" id="g_s4">--</div>
+        </div>
+        <div class="g-item highlight">
+          <div class="g-label">Moyenne Année M2</div>
+          <div class="g-val" id="g_m2">--</div>
+        </div>
+        <div class="g-item highlight">
+          <div class="g-label">Moyenne Master (4 Sem.)</div>
+          <div class="g-val" id="g_master">--</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const CURRENT_SEM = 2;
+      const TOTAL_COEFF = 18;
+      const TOTAL_CREDITS = 30;
+      const STORAGE_PREFIX = "master_rsd_2025_";
+
+      function getMention(avg) {
+        if (avg >= 18) return "Excellent";
+        if (avg >= 16) return "Très Bien";
+        if (avg >= 14) return "Bien";
+        if (avg >= 12) return "Assez Bien";
+        if (avg >= 10) return "Passable";
+        return "Ajourné (< 10)";
+      }
+
+      function parseGrade(inputEl) {
+        if (!inputEl) return null;
+        const raw = inputEl.value.trim().replace(",", ".");
+        if (raw === "") {
+          inputEl.classList.remove("invalid");
+          return null;
+        }
+        const val = Number(raw);
+        if (isNaN(val) || val < 0 || val > 20) {
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        inputEl.classList.remove("invalid");
+        return val;
+      }
+
+      function saveCurrentState() {
+        const state = { inputs: {}, electives: {} };
+        document.querySelectorAll(".grade-input").forEach(inp => {
+          state.inputs[inp.id] = inp.value;
+        });
+        document.querySelectorAll(".elective-select").forEach(sel => {
+          state.electives[sel.id] = sel.value;
+        });
+        try {
+          localStorage.setItem(STORAGE_PREFIX + "state_s" + CURRENT_SEM, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadCurrentState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "state_s" + CURRENT_SEM);
+          if (!raw) return;
+          const state = JSON.parse(raw);
+          if (state.inputs) {
+            Object.keys(state.inputs).forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.value = state.inputs[id];
+            });
+          }
+          if (state.electives) {
+            Object.keys(state.electives).forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.value = state.electives[id];
+            });
+          }
+        } catch (e) {}
+      }
+
+      function updateGlobalSummary() {
+        const avgs = {};
+        for (let s = 1; s <= 4; s++) {
+          let val = null;
+          try {
+            const stored = localStorage.getItem(STORAGE_PREFIX + "avg_s" + s);
+            if (stored !== null && stored !== "") val = Number(stored);
+          } catch (e) {}
+          avgs[s] = val;
+
+          const navEl = document.getElementById("nav-avg-s" + s);
+          if (navEl) navEl.textContent = (val !== null && !isNaN(val)) ? val.toFixed(2) : "--";
+
+          const gEl = document.getElementById("g_s" + s);
+          if (gEl) gEl.textContent = (val !== null && !isNaN(val)) ? val.toFixed(2) + " / 20" : "--";
+        }
+
+        const m1El = document.getElementById("g_m1");
+        if (avgs[1] !== null && avgs[2] !== null) {
+          m1El.textContent = ((avgs[1] + avgs[2]) / 2).toFixed(2) + " / 20";
+        } else {
+          m1El.textContent = "--";
+        }
+
+        const m2El = document.getElementById("g_m2");
+        if (avgs[3] !== null && avgs[4] !== null) {
+          m2El.textContent = ((avgs[3] + avgs[4]) / 2).toFixed(2) + " / 20";
+        } else {
+          m2El.textContent = "--";
+        }
+
+        const masterEl = document.getElementById("g_master");
+        if (avgs[1] !== null && avgs[2] !== null && avgs[3] !== null && avgs[4] !== null) {
+          const gAvg = (avgs[1] + avgs[2] + avgs[3] + avgs[4]) / 4;
+          masterEl.textContent = gAvg.toFixed(2) + " / 20";
+        } else {
+          masterEl.textContent = "--";
+        }
+      }
+
+      function calculateAll() {
+        let totalWeighted = 0;
+        let hasAnyInput = false;
+        const modResults = {};
+
+        // 1. Compute each module average
+        document.querySelectorAll(".module-row").forEach(row => {
+          const modId = row.dataset.mod;
+          const coeff = Number(row.dataset.coeff);
+          const credits = Number(row.dataset.credits);
+          const wCC = Number(row.dataset.wcc);
+          const wEx = Number(row.dataset.wex);
+
+          const ccEl = document.getElementById("cc_" + modId);
+          const exEl = document.getElementById("ex_" + modId);
+          const avgBox = document.getElementById("avg_" + modId);
+          const credSub = document.getElementById("cred_" + modId);
+
+          const ccVal = parseGrade(ccEl);
+          const exVal = parseGrade(exEl);
+
+          if (ccVal !== null || exVal !== null) hasAnyInput = true;
+
+          let modAvg = null;
+          if (wCC === 0) {
+            if (exVal !== null) modAvg = exVal;
+          } else {
+            if (ccVal !== null || exVal !== null) {
+              const c = ccVal !== null ? ccVal : 0;
+              const e = exVal !== null ? exVal : 0;
+              modAvg = (c * wCC) + (e * wEx);
+            }
+          }
+
+          if (modAvg !== null) {
+            avgBox.textContent = modAvg.toFixed(2);
+            avgBox.classList.remove("pass", "fail");
+            avgBox.classList.add(modAvg >= 10 ? "pass" : "fail");
+            totalWeighted += modAvg * coeff;
+          } else {
+            avgBox.textContent = "--";
+            avgBox.classList.remove("pass", "fail");
+          }
+
+          modResults[modId] = {
+            ue: row.dataset.ue,
+            coeff: coeff,
+            credits: credits,
+            avg: modAvg
+          };
+        });
+
+        // 2. Compute each UE average and UE acquired credits
+        let sumUeCredits = 0;
+        document.querySelectorAll(".ue-subtotal-row").forEach(ueRow => {
+          const ueCode = ueRow.dataset.ue;
+          const ueCoeff = Number(ueRow.dataset.coeff);
+          const ueCredits = Number(ueRow.dataset.credits);
+
+          let ueWeighted = 0;
+          let ueHasGrade = false;
+          let directModCredits = 0;
+
+          Object.values(modResults).forEach(m => {
+            if (m.ue === ueCode && m.avg !== null) {
+              ueHasGrade = true;
+              ueWeighted += m.avg * m.coeff;
+              if (m.avg >= 10) directModCredits += m.credits;
+            }
+          });
+
+          const ueAvgEl = document.getElementById("ue_avg_" + ueCode);
+          const ueStatusEl = document.getElementById("ue_status_" + ueCode);
+
+          if (ueHasGrade) {
+            const ueAvg = ueWeighted / ueCoeff;
+            ueAvgEl.textContent = ueAvg.toFixed(2);
+            const acquiredUeCreds = ueAvg >= 10 ? ueCredits : directModCredits;
+            sumUeCredits += acquiredUeCreds;
+
+            ueStatusEl.textContent = acquiredUeCreds + " / " + ueCredits + " cr." + (ueAvg >= 10 ? " (UE Acquise)" : "");
+            ueStatusEl.classList.remove("pass", "fail");
+            ueStatusEl.classList.add(ueAvg >= 10 ? "pass" : "fail");
+
+            // Update individual module credit labels
+            Object.entries(modResults).forEach(([mId, m]) => {
+              if (m.ue === ueCode) {
+                const cEl = document.getElementById("cred_" + mId);
+                if (cEl) {
+                  const earned = (ueAvg >= 10 || (m.avg !== null && m.avg >= 10)) ? m.credits : 0;
+                  cEl.textContent = earned + " / " + m.credits + " cr.";
+                }
+              }
+            });
+          } else {
+            ueAvgEl.textContent = "--";
+            ueStatusEl.textContent = "0 / " + ueCredits + " cr.";
+            ueStatusEl.classList.remove("pass", "fail");
+            Object.entries(modResults).forEach(([mId, m]) => {
+              if (m.ue === ueCode) {
+                const cEl = document.getElementById("cred_" + mId);
+                if (cEl) cEl.textContent = "0 / " + m.credits + " cr.";
+              }
+            });
+          }
+        });
+
+        // 3. Compute Semester Average & LMD Decision
+        const semAvgDisplay = document.getElementById("semAvgDisplay");
+        const semWeightedSum = document.getElementById("semWeightedSum");
+        const semCreditsDisplay = document.getElementById("semCreditsDisplay");
+        const semStatusDisplay = document.getElementById("semStatusDisplay");
+        const semMentionDisplay = document.getElementById("semMentionDisplay");
+
+        if (hasAnyInput) {
+          const semAvg = totalWeighted / TOTAL_COEFF;
+          const isValidated = semAvg >= 10;
+          const finalCredits = isValidated ? TOTAL_CREDITS : sumUeCredits;
+
+          semAvgDisplay.textContent = semAvg.toFixed(2) + " / 20";
+          semAvgDisplay.style.color = isValidated ? "var(--success)" : "var(--danger)";
+          semWeightedSum.textContent = "Total pondéré : " + totalWeighted.toFixed(2) + " / " + (TOTAL_COEFF * 20);
+          semCreditsDisplay.textContent = finalCredits + " / " + TOTAL_CREDITS;
+          semStatusDisplay.textContent = isValidated ? "Semestre Validé" : "Ajourné / Dette";
+          semStatusDisplay.style.color = isValidated ? "var(--success)" : "var(--danger)";
+          semMentionDisplay.textContent = "Mention : " + getMention(semAvg);
+
+          try {
+            localStorage.setItem(STORAGE_PREFIX + "avg_s" + CURRENT_SEM, semAvg.toFixed(2));
+          } catch (e) {}
+        } else {
+          semAvgDisplay.textContent = "-- / 20";
+          semAvgDisplay.style.color = "var(--primary)";
+          semWeightedSum.textContent = "Total pondéré : 0.00 / " + (TOTAL_COEFF * 20);
+          semCreditsDisplay.textContent = "0 / " + TOTAL_CREDITS;
+          semStatusDisplay.textContent = "En attente";
+          semStatusDisplay.style.color = "var(--primary)";
+          semMentionDisplay.textContent = "Mention : --";
+
+          try {
+            localStorage.removeItem(STORAGE_PREFIX + "avg_s" + CURRENT_SEM);
+          } catch (e) {}
+        }
+
+        saveCurrentState();
+        updateGlobalSummary();
+      }
+
+      // Event Listeners
+      document.querySelectorAll(".grade-input").forEach(inp => {
+        inp.addEventListener("input", calculateAll);
+      });
+
+      document.querySelectorAll(".elective-select").forEach(sel => {
+        sel.addEventListener("change", saveCurrentState);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        document.querySelectorAll(".grade-input").forEach(inp => {
+          inp.value = "";
+          inp.classList.remove("invalid");
+        });
+        calculateAll();
+      });
+
+      document.getElementById("btnSample").addEventListener("click", () => {
+        document.querySelectorAll(".module-row").forEach(row => {
+          const modId = row.dataset.mod;
+          const sCC = row.dataset.sampleCc;
+          const sEx = row.dataset.sampleEx;
+          const ccEl = document.getElementById("cc_" + modId);
+          const exEl = document.getElementById("ex_" + modId);
+          if (ccEl && sCC !== "") ccEl.value = sCC;
+          if (exEl && sEx !== "") exEl.value = sEx;
+        });
+        calculateAll();
+      });
+
+      // Init on load
+      loadCurrentState();
+      calculateAll();
+    })();
+  </script>
+</body>
+</html>
